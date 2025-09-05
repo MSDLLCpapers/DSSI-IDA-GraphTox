@@ -1,0 +1,40 @@
+MODEL:
+  TYPE: vit
+  NAME: fd_pretrain
+  DROP_PATH_RATE: 0.3
+  VIT:
+    EMBED_DIM: 1024
+    PATCH_SIZE: 16
+    DEPTH: 12
+    NUM_HEADS: 12
+    USE_APE: False
+    USE_RPB: False
+    USE_SHARED_RPB: True
+    USE_MEAN_POOLING: False
+    WITH_CLS_TOKEN: True
+DATA:
+  IMG_SIZE: 224
+  BATCH_SIZE: 128
+  DATA_PATH: /xxx/annotated_image_patch/ # the folder contains patches_5x, patches_10x, patches_20x
+PRETRAINED: ''
+DEV:
+  PRED_FEAT: uni_mixres # options: uni_mixres, univ2_mixres, uni_graph, univ2_graph, single
+  PRED_FEAT_AFTERNORM: True
+  encoder_checkpoint: '/xxx/Foundation_model/UNI/pytorch_model.bin'
+  encoder_config: '' 
+AUG:
+  MIN_SCALE: 0.08
+TRAIN:
+  EPOCHS: 300
+  WARMUP_EPOCHS: 10
+  BASE_LR: 3e-4
+  WARMUP_LR: 5e-7
+  MIN_LR: 5e-6
+  WEIGHT_DECAY: 0.05
+  CLIP_GRAD: 3.0
+SAVE_FREQ: 1  # how frequently save the checkpoint
+TAG: fd_train_uni_mixres
+OUTPUT: '/outputs/'
+LOCAL_RANK: 0
+
+ 

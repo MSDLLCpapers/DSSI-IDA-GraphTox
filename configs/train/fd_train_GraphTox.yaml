@@ -1,0 +1,36 @@
+MODEL:
+  TYPE: multi_vit
+  NAME: fd_pretrain
+  DROP_PATH_RATE: 0.3
+  VIT:
+    EMBED_DIM: 1024
+    DEPTH: 12
+    NUM_HEADS: 12
+    USE_APE: False
+    USE_RPB: False
+    USE_SHARED_RPB: True
+    USE_MEAN_POOLING: False
+    WITH_CLS_TOKEN: True
+DATA:
+  IMG_SIZE: 224
+  BATCH_SIZE: 128
+  DATA_PATH: /xxx/annotated_image_graph_data/ # the folder contains .h5 files with prebuilt graph using 02_generate_graph_data.py
+PRETRAINED: ''
+DEV:
+  PRED_FEAT: GraphTox # options: GraphTox, RA_multiRes, single
+  PRED_FEAT_AFTERNORM: True
+  encoder_checkpoint: '/xxx/multi-res-foundation/teacher_checkpoint_999999.pth' # here is the path to the multi res foundation model weight
+  encoder_config: '/xxx/multi-res-foundation/config.yaml' # here is the path to the multi res foundation model config
+AUG:
+  MIN_SCALE: 0.08
+TRAIN:
+  EPOCHS: 300
+  WARMUP_EPOCHS: 10
+  BASE_LR: 3e-4
+  WARMUP_LR: 5e-7
+  MIN_LR: 5e-6
+  WEIGHT_DECAY: 0.05
+  CLIP_GRAD: 3.0
+TAG: fd_train_GraphTox
+OUTPUT: '/outputs/'
+LOCAL_RANK: 0 

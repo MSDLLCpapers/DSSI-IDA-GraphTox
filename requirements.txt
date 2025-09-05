@@ -1,0 +1,15 @@
+pyyaml
+scipy
+termcolor
+yacs
+wandb
+jsonlines
+torch_geometric
+einops==0.3.2
+timm==1.0.12
+h5py==3.12.1
+matplotlib==3.9.3
+numpy==1.26.3
+pandas==2.2.3
+tqdm==4.67.1
+omegaconf==2.3.0

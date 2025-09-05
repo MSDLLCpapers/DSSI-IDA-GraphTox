@@ -1,0 +1,27 @@
+MODEL:
+  TYPE: vit
+  NAME: fd_pretrain
+  DROP_PATH_RATE: 0.3
+  VIT:
+    EMBED_DIM: 1536
+    PATCH_SIZE: 14
+    DEPTH: 12
+    NUM_HEADS: 12
+    USE_APE: False
+    USE_RPB: False
+    USE_SHARED_RPB: True
+    USE_MEAN_POOLING: False
+    WITH_CLS_TOKEN: True
+DATA:
+  IMG_SIZE: 224
+  BATCH_SIZE: 128
+  DATA_PATH: /patch folder/
+PRETRAINED: '/checkpointpath'
+DEV:
+  PRED_FEAT: univ2_mixres # options: uni_mixres, univ2_mixres, uni_graph, univ2_graph, single
+  PRED_FEAT_AFTERNORM: True
+  encoder_checkpoint: '/xx/UNIv2/pytorch_model.bin'
+  encoder_config: '' 
+TAG: fd_test_univ2
+OUTPUT: '/output folder/'
+

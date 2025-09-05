@@ -1,0 +1,26 @@
+MODEL:
+  TYPE: multi_vit
+  NAME: fd_pretrain
+  DROP_PATH_RATE: 0.3
+  VIT:
+    EMBED_DIM: 1024
+    DEPTH: 12
+    NUM_HEADS: 12
+    USE_APE: False
+    USE_RPB: False
+    USE_SHARED_RPB: True
+    USE_MEAN_POOLING: False
+    WITH_CLS_TOKEN: True
+DATA:
+  IMG_SIZE: 224
+  BATCH_SIZE: 64
+  DATA_PATH: /xxx/annotated_image_patch/ # the folder under whitch has patches_5x, patches_10x, patches_20x
+PRETRAINED: '/xxx/ckpt.pth'
+DEV:
+  PRED_FEAT: RA_multiRes # options: GraphTox, RA_multiRes, single
+  PRED_FEAT_AFTERNORM: True
+  encoder_checkpoint: '/xxx/multi-res-foundation/teacher_checkpoint_999999.pth'
+  encoder_config: '/xxx/multi-res-foundation/config.yaml' 
+TAG: fd_test_RA_multiRes
+OUTPUT: '/outputs/'
+
